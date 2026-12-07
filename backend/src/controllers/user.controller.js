@@ -3,18 +3,21 @@ import User from '../models/user.js'
 export const createUser=async(req,res)=>{
     try{
     const {name,password,email}=req.body;
-    const user=await User.create({name,password,email})
-    res.status(201).json({success:true,data:user})
+    const user=await User.create({name,password,email,role:'user'})
+    return res.status(201).json({
+        success:true,
+        data:{id:user._id,name:user.name,email:user.email,role:user.role}
+    })
     }catch(error){
         if(error.name==='ValidationError'){
-     const message=Object.values(error.errors).map(val=>val.message)
-            res.status(400).json({ERROR:message})
+            const message=Object.values(error.errors).map(val=>val.message)
+            return res.status(400).json({ERROR:message})
         }
         if(error.code===11000){
-            res.status(400).json({message:`duplicate account`})
+            return res.status(400).json({message:`duplicate account`})
         }
 
-        res.status(500).json({message:`internal server error ${error}`})
+        return res.status(500).json({message:"Unable to create account"})
     }
 }
 
@@ -32,11 +35,11 @@ export const getAlluser=async(req,res)=>{
 
 export const getUserById=async(req,res)=>{
     try{
-      const {id}=req.param;
+      const {id}=req.params;
        if(!id){
         res.status(400).json(`user id is required`)
        }
-       const user=await User.findOne({id})
+       const user=await User.findById(id)
        if(!user){
         res.status(400).json({message:`invalid id`})
        }
@@ -48,7 +51,7 @@ export const getUserById=async(req,res)=>{
 
 export const deleteUser=async(req,res)=>{
     try{
-        const {id}=req.parem;
+        const {id}=req.params;
         if(!id){
              res.status(400).json(`user id is required`)
        }

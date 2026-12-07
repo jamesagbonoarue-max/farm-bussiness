@@ -1,6 +1,6 @@
 import mongoose from 'mongoose'
-
-const userSchema=mongoose.schema({
+import bcrypt from 'bcrypt'
+const userSchema=mongoose.Schema({
     name:{
         required:[true,'your user name is required'],
         type:String,
@@ -13,7 +13,6 @@ const userSchema=mongoose.schema({
     },password:{
         required:[true,'user password is required'],
         type:String,
-        unique:true,
         select:false
     },role:{
         type:String,
@@ -22,19 +21,29 @@ const userSchema=mongoose.schema({
     },phone:{
         type:String,
         default:''
+    },resetCodeHash:{
+        type:String,
+        select:false
+    },resetCodeExpiresAt:{
+        type:Date,
+        select:false
+    },resetCodeAttempts:{
+        type:Number,
+        default:0,
+        select:false
     }
-})
+},{timestamps:true})
 
-pre.userSchema('save',async function(next){
+userSchema.pre('save',async function(){
     if(!this.isModified('password')){
-        next()
+        return
     }
     const salt=await bcrypt.genSalt(10)
-    this.password=await bcrypt.hash(salt,this.password)
+    this.password=await bcrypt.hash(this.password,salt)
 })
-userSchema.method.matchPassword=async function(enterPassword){
-    return await bcrypt.compare(enterPassword,this.password)
-}
+userSchema.methods.matchPassword = async function(enterPassword) {
+    return await bcrypt.compare(enterPassword, this.password);
+};
 
 
 
