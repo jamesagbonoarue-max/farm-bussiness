@@ -1893,6 +1893,11 @@ function App() {
         <a className="brand footer-brand" href="#home"><span className="brand-mark"><Icon name="leaf" size={23} /></span><span className="brand-name">herd <i>&</i> hollow</span></a>
         <p>Thoughtful livestock. A little more life in every pasture.</p>
         <div className="footer-links"><a href="#our-stock">Our stock</a><a href="#our-story">Our story</a><a href="#contact">Get in touch</a></div>
+        <div className="footer-developer-contact">
+          <span>Website developer</span>
+          <a href="mailto:jamesagbonoarue@gmail.com">jamesagbonoarue@gmail.com</a>
+          <a href="tel:09039376584">09039376584</a>
+        </div>
         <small>© {new Date().getFullYear()} Herd & Hollow Farm. Made with care.</small>
       </footer>}
 
