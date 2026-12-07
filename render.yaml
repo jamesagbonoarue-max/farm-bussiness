@@ -14,7 +14,7 @@ services:
       - key: JSON_WEB_TOKEN
         sync: false
       - key: CORS_ORIGINS
-        sync: false
+        value: https://farm-bussiness.vercel.app
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY

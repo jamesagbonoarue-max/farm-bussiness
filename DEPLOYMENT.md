@@ -4,7 +4,7 @@
 
 1. Push the repository to GitHub and create a Render Blueprint from it. Render reads the root `render.yaml` and deploys the service from `backend`.
 2. Provide the prompted environment variables in Render. `MONGO_DB` must be a MongoDB connection string, `JSON_WEB_TOKEN` must be a private signing secret, and the Cloudinary/Brevo/email variables must be valid credentials for those integrations.
-3. After the frontend is deployed, set `CORS_ORIGINS` to its exact origin, such as `https://your-site.vercel.app` (no trailing slash). Comma-separate any additional trusted origins, then redeploy the API.
+3. `CORS_ORIGINS` is configured for `https://farm-bussiness.vercel.app` in the Blueprint. If you use another production domain or Vercel preview URLs, add each exact origin (without a trailing slash), comma-separated, then redeploy the API.
 
 Render supplies `PORT` automatically. The `/health` endpoint is used for Render health checks.
 
