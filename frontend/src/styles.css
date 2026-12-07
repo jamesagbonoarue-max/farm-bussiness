@@ -1,15 +1,15 @@
 :root {
   font-family: "DM Sans", sans-serif;
   color: #242d23;
-  background: #f7f6f1;
+  background: #edf3f1;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --forest: #293d2d;
-  --deep: #1d3024;
-  --moss: #677854;
-  --cream: #f7f6f1;
-  --paper: #eeede5;
+  --forest: #1c433d;
+  --deep: #10292e;
+  --moss: #568c80;
+  --cream: #f3f7f3;
+  --paper: #e8efeb;
   --muted: #72796f;
   --serif: "Playfair Display", Georgia, serif;
 }
@@ -50,6 +50,22 @@ img { display: block; max-width: 100%; }
 @keyframes dashboard-rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
+}
+@keyframes aurora-drift {
+  0%, 100% { background-position: 0% 40%; }
+  50% { background-position: 100% 60%; }
+}
+@keyframes grid-drift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 44px 44px, -44px 44px; }
+}
+@keyframes halo-pulse {
+  from { box-shadow: 0 0 18px #8ee8c52b, 0 0 0 0 #8ee8c51c; }
+  to { box-shadow: 0 0 30px #8ee8c55c, 0 0 0 9px #8ee8c500; }
+}
+@keyframes orbital-breathe {
+  0%, 100% { opacity: .25; transform: scale(.96) rotate(-8deg); }
+  50% { opacity: .65; transform: scale(1.04) rotate(8deg); }
 }
 .reveal { opacity: 0; transform: translateY(23px); transition: opacity .72s ease, transform .72s cubic-bezier(.2,.7,.2,1); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -552,6 +568,108 @@ h2 { color: #2e3b2e; font-size: clamp(36px, 4vw, 49px); line-height: 1.13; }
 .site-footer { border-top: 1px solid #e5e4db; }
 .account-card { border-radius: 4px; box-shadow: 0 4px 15px #26362608; transition: transform .25s ease, box-shadow .25s ease; }
 .account-card:hover { transform: translateY(-3px); box-shadow: 0 12px 25px #26362612; }
+
+:root { color: #20312e; }
+body { background: #edf3f1; }
+.site-header { border-color: #d7e4df; background: #f3f7f3e8; }
+.main-nav a:hover::after { background: #65b99a; }
+.hero {
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 75% 12%, #58d8bd2b 0, transparent 32%),
+    radial-gradient(ellipse at 18% 92%, #a7d96c20 0, transparent 35%),
+    linear-gradient(118deg, #10292e 0%, #173c3d 53%, #1a4437 100%);
+  background-size: 150% 150%;
+  animation: aurora-drift 24s ease-in-out infinite;
+}
+.hero::before {
+  border-color: #a5f2d52e;
+  animation: orbital-breathe 16s ease-in-out infinite;
+}
+.hero::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image:
+    linear-gradient(#b1f5df0a 1px, transparent 1px),
+    linear-gradient(90deg, #b1f5df0a 1px, transparent 1px);
+  background-size: 44px 44px;
+  content: "";
+  opacity: .55;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse at 74% 40%, #000 0, transparent 72%);
+  animation: grid-drift 32s linear infinite;
+}
+.hero-visual { z-index: 1; }
+.hero h1 { color: #f2f8f4; }
+.hero h1 em { color: #9ce8c4; }
+.hero-copy .eyebrow { color: #b6d6cb; }
+.hero-copy .eyebrow-line { background: #83dabb; }
+.hero-description, .hero-trust p { color: #c1d6ce; }
+.hero-trust strong { color: #f1f8f3; }
+.hero-visual::before { border-color: #9de8d15c; }
+.hero-seal {
+  color: #143b34;
+  background: #a5e8c6;
+  border-color: #173c3d;
+  animation: seal-drift 8s 1.3s ease-in-out infinite, halo-pulse 4s ease-in-out infinite alternate;
+}
+.hero-index { color: #d0e5dc; }
+.hero-index span { background: #a5d6c1; }
+.proof-bar { border-color: #dbe6df; background: linear-gradient(90deg, #f3f7f3, #eaf3ef, #f3f7f3); }
+.stock-section { background: linear-gradient(180deg, #f3f7f3 0%, #eaf2ef 100%); }
+.stock-card { border-color: #dce8e2; transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease; }
+.stock-card:hover { transform: translateY(-6px); border-color: #a8d7c3; box-shadow: 0 18px 38px #1a554326, 0 0 0 1px #8bd1b22b; }
+.story-section { background: linear-gradient(120deg, #e9f0eb, #e2eeea 52%, #edf1e8); }
+.story-section, .stock-section { background-size: 180% 180%; animation: aurora-drift 34s ease-in-out infinite; }
+.contact-banner {
+  background:
+    radial-gradient(ellipse at 80% 10%, #5bd8b52b, transparent 34%),
+    linear-gradient(115deg, #10292e, #1d493f 60%, #234d3d);
+  background-size: 150% 150%;
+  animation: aurora-drift 22s ease-in-out infinite;
+}
+.banner-decoration { color: #a8f4d11c; }
+.account-page {
+  background:
+    radial-gradient(ellipse at 92% 3%, #8bd9ba47 0, transparent 30%),
+    radial-gradient(ellipse at 8% 72%, #b4d7e028 0, transparent 32%),
+    linear-gradient(135deg, #f3f7f3, #e8f1ed 52%, #f0f3eb);
+  background-size: 180% 180%;
+  animation: aurora-drift 30s ease-in-out infinite;
+}
+.account-card {
+  border: 1px solid #d9e7df;
+  border-radius: 12px;
+  background: #fbfdfbd9;
+  backdrop-filter: blur(12px);
+}
+.account-card:hover { border-color: #a9d8c3; box-shadow: 0 16px 34px #1a55431b, 0 0 0 1px #83c9a329; }
+.customer-dashboard-header { border-color: #d5e5dd; background: #f5faf2e8; }
+.dashboard-basket-button { border-color: #d5e6dc; background: #fafffc; }
+.admin-shell {
+  background:
+    radial-gradient(ellipse at 12% 18%, #a7d8c447 0, transparent 34%),
+    radial-gradient(ellipse at 94% 76%, #a9d5e426 0, transparent 30%),
+    linear-gradient(135deg, #f0f5f0, #e7f0ec 54%, #f2f4eb);
+  background-size: 180% 180%;
+  animation: aurora-drift 32s ease-in-out infinite;
+}
+.admin-topbar { border-color: #d5e3dd; background: #f5faf2e8; }
+.site-footer {
+  border-color: #34594f;
+  color: #e9f5ee;
+  background:
+    radial-gradient(ellipse at 78% 0%, #67c89b2a, transparent 40%),
+    linear-gradient(120deg, #10292e, #173b36 60%, #1e4537);
+}
+.site-footer > p, .site-footer > small, .footer-developer-contact span { color: #a9c5b8; }
+.footer-links a, .footer-developer-contact a { color: #e6f4ec; }
+.footer-links a:hover, .footer-developer-contact a:hover { color: #9ce8c4; }
+.brand-mark { box-shadow: 0 0 18px #74d3ad2b; }
+.button-dark { background: linear-gradient(115deg, #1c433d, #286052); }
+.button-dark:hover { background: linear-gradient(115deg, #286052, #34735d); box-shadow: 0 9px 24px #1c665044; }
+.account-inline-link:focus-visible, .main-nav a:focus-visible { outline-color: #69b994; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
