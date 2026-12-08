@@ -6,7 +6,9 @@ import settingsRoutes from './routes/setting.routes.js'
 import orderRoutes from './routes/order.routes.js'
 import cors from 'cors'
 import helmet from 'helmet'
+import mongoose from 'mongoose'
 dotenv.config()
+await connectDB()
 const livestockRoutes = (await import('./routes/livestock.routes.js')).default
 const PORT = process.env.PORT || 5000
 const app=express()
@@ -30,6 +32,11 @@ app.get('/health', (_req, res) => {
     res.status(200).json({ status: 'ok' })
 })
 
+app.get('/ready', (_req, res) => {
+    const ready = mongoose.connection.readyState === 1
+    res.status(ready ? 200 : 503).json({ status: ready ? 'ready' : 'database unavailable' })
+})
+
 const users=[
     {id:1,user:0},
      {id:1,user:1},
@@ -47,7 +54,6 @@ app.get('/usercollection',async(req,res)=>{
 
 
 
-await connectDB()
 app.use('/api/auth',userRoutes);
 app.use('/api/settings',settingsRoutes);
 app.use('/api/livestock',livestockRoutes);

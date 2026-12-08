@@ -2,6 +2,21 @@ import React, { useEffect, useMemo, useState } from "react";
 
 const API_URL = (import.meta.env.VITE_API_URL || "https://farm-bussiness.onrender.com/api").replace(/\/$/, "");
 
+async function fetchInitialData(url) {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 45000);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw new Error("The farm service is taking too long to respond. Please refresh in a moment.");
+    }
+    throw error;
+  } finally {
+    window.clearTimeout(timeoutId);
+  }
+}
+
 const livestockTypes = [
   { value: "cow", label: "Cow" },
   { value: "goat", label: "Goat" },
@@ -349,7 +364,7 @@ function App() {
 
     async function loadPublicSettings() {
       try {
-        const response = await fetch(`${API_URL}/settings/public`);
+        const response = await fetchInitialData(`${API_URL}/settings/public`);
         const result = await readApiResponse(response);
         if (!result.settings || typeof result.settings !== "object") {
           throw new Error("The server returned invalid farm settings.");
@@ -514,7 +529,7 @@ function App() {
       setStockError("");
       try {
         const query = new URLSearchParams({ limit: "100", search: stockSearch });
-        const response = await fetch(`${API_URL}/livestock?${query}`);
+        const response = await fetchInitialData(`${API_URL}/livestock?${query}`);
         const result = await readApiResponse(response);
         if (active) setStockItems(result.items.map(formatLivestock));
       } catch (error) {
