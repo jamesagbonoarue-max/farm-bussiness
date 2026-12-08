@@ -8,7 +8,6 @@ import cors from 'cors'
 import helmet from 'helmet'
 import mongoose from 'mongoose'
 dotenv.config()
-await connectDB()
 const livestockRoutes = (await import('./routes/livestock.routes.js')).default
 const PORT = process.env.PORT || 5000
 const app=express()
@@ -61,3 +60,4 @@ app.use('/api/orders',orderRoutes);
 app.listen(PORT,()=>{
     console.log(`app is listen at port ${PORT}`)
 })
+connectDB()
