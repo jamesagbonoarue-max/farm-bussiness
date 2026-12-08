@@ -26,4 +26,4 @@ services:
       - key: EMAIL_FROM_EMAIL
         sync: false
       - key: EMAIL_FROM
-        value: Herd & Hollow
+        value: Summerlight Global Enterprises

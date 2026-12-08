@@ -87,8 +87,8 @@ img { display: block; max-width: 100%; }
 .site-header { height: 82px; padding: 0 7.3%; display: flex; align-items: center; justify-content: space-between; background: var(--cream); animation: header-arrive .55s ease-out both; }
 .brand { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; }
 .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; color: #f7f6f1; background: var(--forest); border-radius: 50%; }
-.brand-name { font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -.06em; white-space: nowrap; }
-.brand-name i { color: #8c977e; font-size: .75em; font-weight: 500; }
+.brand-name { display: grid; gap: 2px; font-family: var(--serif); font-size: 22px; font-weight: 600; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+.brand-name small { color: #697766; font-family: var(--sans); font-size: .52em; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .main-nav { display: flex; align-items: center; gap: 32px; margin-left: 35px; }
 .main-nav a, .footer-links a { color: #4a5148; font-size: 12px; transition: color .2s; }
 .main-nav a { display: inline-flex; align-items: center; gap: 7px; }

@@ -1132,9 +1132,9 @@ function App() {
         <span className="announcement-note">A better start for your farm</span>
       </div>
       <header className="site-header">
-        <a className="brand" href={currentPage === "account" ? "/" : "#home"} aria-label="Herd and Hollow home">
+        <a className="brand" href={currentPage === "account" ? "/" : "#home"} aria-label="Summerlight Global Enterprises home">
           <span className="brand-mark"><Icon name="leaf" size={23} /></span>
-          <span className="brand-name">herd <i>&</i> hollow</span>
+          <span className="brand-name">Summerlight <small>Global Enterprises</small></span>
         </a>
         <nav className="main-nav" aria-label="Main navigation">
           <a href={currentPage === "account" ? "/#our-stock" : "#our-stock"}><Icon name="inventory" size={16} /> Our stock</a>
@@ -1183,9 +1183,9 @@ function App() {
       ) : currentPage === "admin" ? (
         <div className="admin-shell">
           <header className={`admin-topbar ${user?.role === "admin" ? "admin-topbar-dashboard" : ""}`}>
-            <a className="brand" href={user?.role === "admin" ? "/admin" : "/"} aria-label="Herd and Hollow farm office">
+            <a className="brand" href={user?.role === "admin" ? "/admin" : "/"} aria-label="Summerlight Global Enterprises farm office">
               <span className="brand-mark"><Icon name="leaf" size={23} /></span>
-              <span className="brand-name">herd <i>&</i> hollow</span>
+              <span className="brand-name">Summerlight <small>Global Enterprises</small></span>
             </a>
             {user?.role === "admin" ? (
               <nav className="admin-nav" aria-label="Farm office navigation">
@@ -1200,7 +1200,7 @@ function App() {
           </header>
           <main className={`admin-layout ${user?.role === "admin" ? "admin-dashboard-layout" : ""}`}>
             {user?.role !== "admin" && <section className="admin-intro">
-              <p className="eyebrow"><span className="eyebrow-line" /> Herd & Hollow · Farm office</p>
+              <p className="eyebrow"><span className="eyebrow-line" /> Summerlight Global Enterprises · Farm office</p>
               <h1>{user?.role === "admin" ? <>Your farm,<br /><em>well in hand.</em></> : <>Good care<br />starts <em>behind the scenes.</em></>}</h1>
               <p>{user?.role === "admin" ? "Review customer orders, approve orders, manage livestock, and keep farm contact and delivery settings current." : "Administrator access for the people who keep the farm moving. Sign in to continue to your secure workspace."}</p>
               <div className="admin-image">
@@ -1518,7 +1518,7 @@ function App() {
             </section>
           </main>
           <footer className="admin-footer">
-            <span>© {new Date().getFullYear()} Herd & Hollow Farm</span>
+            <span>© {new Date().getFullYear()} Summerlight Global Enterprises</span>
             <span>Private administrator access</span>
           </footer>
         </div>
@@ -1526,9 +1526,9 @@ function App() {
         <>
       {currentPage === "account" && user?.role === "user" && (
         <header className="customer-dashboard-header">
-          <a className="brand customer-dashboard-brand" href="#account-overview" aria-label="Herd and Hollow customer dashboard">
+          <a className="brand customer-dashboard-brand" href="#account-overview" aria-label="Summerlight Global Enterprises customer dashboard">
             <span className="brand-mark"><Icon name="leaf" size={22} /></span>
-            <span className="brand-name">herd <i>&</i> hollow</span>
+            <span className="brand-name">Summerlight <small>Global Enterprises</small></span>
           </a>
           <nav className="customer-dashboard-nav" aria-label="Customer dashboard">
             <a className="active" href="#account-overview">Overview</a>
@@ -1888,7 +1888,7 @@ function App() {
 
         <section className="care-section section-wrap reveal">
           <div className="care-heading">
-            <p className="eyebrow"><span className="eyebrow-line" /> The Herd & Hollow way</p>
+            <p className="eyebrow"><span className="eyebrow-line" /> The Summerlight Global Enterprises way</p>
             <h2>It’s the little things<br />that make <em>good stock.</em></h2>
           </div>
           <div className="care-list">
@@ -1908,7 +1908,7 @@ function App() {
       </main>
 
       {!user && <footer className="site-footer">
-        <a className="brand footer-brand" href="#home"><span className="brand-mark"><Icon name="leaf" size={23} /></span><span className="brand-name">herd <i>&</i> hollow</span></a>
+        <a className="brand footer-brand" href="#home"><span className="brand-mark"><Icon name="leaf" size={23} /></span><span className="brand-name">Summerlight <small>Global Enterprises</small></span></a>
         <p>Thoughtful livestock. A little more life in every pasture.</p>
         <div className="footer-links"><a href="#our-stock">Our stock</a><a href="#our-story">Our story</a><a href="#contact">Get in touch</a></div>
         <div className="footer-developer-contact">
@@ -1916,7 +1916,7 @@ function App() {
           <a href="mailto:jamesagbonoarue@gmail.com">jamesagbonoarue@gmail.com</a>
           <a href="tel:09039376584">09039376584</a>
         </div>
-        <small>© {new Date().getFullYear()} Herd & Hollow Farm. Made with care.</small>
+        <small>© {new Date().getFullYear()} Summerlight Global Enterprises. Made with care.</small>
       </footer>}
 
       {cartOpen && (
@@ -2010,7 +2010,7 @@ function App() {
         <div className="overlay auth-overlay" onMouseDown={(event) => event.target === event.currentTarget && setAuthOpen(false)}>
           <section className="auth-card" aria-labelledby="auth-title">
             <button className="icon-button auth-close" onClick={() => setAuthOpen(false)} aria-label="Close sign in"><Icon name="close" /></button>
-            <a className="brand auth-brand" href="#home"><span className="brand-mark"><Icon name="leaf" size={22} /></span><span className="brand-name">herd <i>&</i> hollow</span></a>
+            <a className="brand auth-brand" href="#home"><span className="brand-mark"><Icon name="leaf" size={22} /></span><span className="brand-name">Summerlight <small>Global Enterprises</small></span></a>
             <p className="eyebrow">{authMode === "login" ? "Welcome back" : authMode === "register" ? "Come on in" : "Account recovery"}</p>
             <h2 id="auth-title">{authMode === "login" ? "Good to see you." : authMode === "register" ? "Let’s get acquainted." : authMode === "forgot" ? "Forgot your password?" : "Choose a new password"}</h2>
             <p className="auth-intro">

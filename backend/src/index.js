@@ -9,7 +9,7 @@ import helmet from 'helmet'
 import mongoose from 'mongoose'
 dotenv.config()
 const livestockRoutes = (await import('./routes/livestock.routes.js')).default
-const PORT = process.env.PORT || 5000
+const port = Number(process.env.PORT) || 10000
 const app=express()
 const allowedOrigins = (process.env.CORS_ORIGINS || 'https://farm-bussiness.vercel.app,http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174')
     .split(',')
@@ -57,8 +57,7 @@ app.use('/api/auth',userRoutes);
 app.use('/api/settings',settingsRoutes);
 app.use('/api/livestock',livestockRoutes);
 app.use('/api/orders',orderRoutes);
-const server = app.listen(PORT, '0.0.0.0', () => {
-    const address = server.address()
-    console.log(`app is listening on port ${typeof address === 'object' && address ? address.port : PORT}`)
+app.listen(port, '0.0.0.0', () => {
+    console.log(`Server listening on 0.0.0.0:${port}`)
 })
 connectDB()
