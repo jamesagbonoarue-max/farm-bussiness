@@ -57,7 +57,8 @@ app.use('/api/auth',userRoutes);
 app.use('/api/settings',settingsRoutes);
 app.use('/api/livestock',livestockRoutes);
 app.use('/api/orders',orderRoutes);
-app.listen(PORT,()=>{
-    console.log(`app is listen at port ${PORT}`)
+const server = app.listen(PORT, '0.0.0.0', () => {
+    const address = server.address()
+    console.log(`app is listening on port ${typeof address === 'object' && address ? address.port : PORT}`)
 })
 connectDB()
